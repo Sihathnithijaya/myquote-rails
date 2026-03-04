@@ -1,0 +1,33 @@
+<!-- Search Form Section -->
+<h3 class="mt-3">Search for Quote by Category</h3>
+
+<%= form_tag search_path, method: :get, class: "mt-3" do %>
+  <div class="form-group mb-3">
+    <%= text_field_tag :category_query, params[:category_query],
+        placeholder: 'Enter Category',
+        class: "form-control" %>
+  </div>
+  
+  <%= submit_tag 'Search Quotes', class: "btn btn-primary" %>
+<% end %>
+
+<!-- Results Section -->
+<% if params[:category_query].present? %>
+  <div class="mt-4">
+    <% if @quotematch.present? %>
+      <h4>Results:</h4>
+      
+      <% @quotematch.each do |quote| %>
+        <div class="card mb-3 p-3 bg-body-tertiary">
+          <h5 class="text-primary"><%= quote.quote_text %></h5>
+          <p class="mb-0">
+            <strong>Category:</strong> <%= quote.categories.first&.category_name || "Uncategorized" %><br>
+            [<%= link_to "Read full quote", quote_path(quote) %>]
+          </p>
+        </div>
+      <% end %>
+    <% else %>
+      <p class="text-danger">No matching quotes found.</p>
+    <% end %>
+  </div>
+<% end %>

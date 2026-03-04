@@ -1,0 +1,31 @@
+<h3>Manage Users</h3>
+<!-- Container for listing all users -->
+<div id="users">
+  <% @users.each do |user| %>
+    <!-- Card for each individual user -->
+    <div class="user card mb-4">
+      <div class="card-body">
+        <!-- Display user's first name -->
+        <p class="card-text"><span style="font-weight: 600;">First Name:</span> <%= user.fname %></p>
+        <!-- Display user's last name -->
+        <p class="card-text"><span style="font-weight: 600;">Last Name:</span> <%= user.lname %></p>
+        <!-- Display user's email -->
+        <p class="card-text"><span style="font-weight: 600;">Email:</span> <%= user.email %></p>
+        <!-- Display user's status -->
+        <p class="card-text"><span style="font-weight: 600;">Status:</span> <%= user.status %></p>
+        <!-- Button linking to the manage page for the user -->
+        <a href="<%= user_path(user) %>" class="btn btn-primary">Manage User</a>
+      </div>
+    </div>
+
+    <!-- 
+      Alternative link to show the user, commented out
+      <p>
+        <%= link_to "Show this user", user %>
+      </p>
+    -->
+  <% end %>
+</div>
+
+<!-- Link to create a new user (note: not displayed as a button because '=' is removed) -->
+<% link_to "New user", new_user_path %>

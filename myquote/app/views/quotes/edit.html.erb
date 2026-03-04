@@ -1,0 +1,18 @@
+<% content_for :title, "Editing quote" %>
+<!-- Sets the page title to "Editing quote" for layout usage -->
+
+<h1>Editing quote</h1>
+<!-- Main page heading -->
+
+<!-- Renders the _form partial and passes the @quote instance variable -->
+<%= render "form", quote: @quote %>
+
+<br>
+
+<div>
+  <!-- Link to show the current quote -->
+  <%= link_to "Show this quote", @quote %> |
+  
+  <!-- Link to go back to the main quotes (home) page -->
+  <%= link_to "Back to quotes", root_path %>
+</div>

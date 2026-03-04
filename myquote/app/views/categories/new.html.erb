@@ -1,0 +1,15 @@
+<!-- Set the page title for this view -->
+<% content_for :title, "New category" %>
+
+<!-- Main heading for the page -->
+<h1>New category</h1>
+
+<!-- Render the shared form partial for creating a new category -->
+<%= render "form", category: @category %>
+
+<br>
+
+<!-- Navigation link to go back to the categories index page -->
+<div>
+  <%= link_to "Back to categories", categories_path %>
+</div>

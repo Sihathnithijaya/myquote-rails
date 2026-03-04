@@ -1,0 +1,18 @@
+<% content_for :title, "New quote" %>
+
+
+<!-- Sets the page title for the layout to "New quote" -->
+
+<h1>New quote</h1>
+<!-- Main heading for the page -->
+
+<%= render "form", quote: @quote %>
+<!-- Renders the shared _form partial used for creating and editing quotes.
+     Passes the @quote object so the form can be prefilled or validated. -->
+
+<br>
+
+<div>
+  <%= link_to "Back to quotes", root_path %>
+  <!-- Link to return to the main quotes list (homepage) -->
+</div>

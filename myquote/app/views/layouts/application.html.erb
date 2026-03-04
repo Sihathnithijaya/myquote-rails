@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <!-- Set the page title from content_for(:title) if provided, otherwise default to "Myquote" -->
+    <title><%= content_for(:title) || "Myquote" %></title>
+
+    <!-- Responsive meta tag for mobile devices -->
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+
+    <!-- Enable web app capabilities on Apple devices -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+
+    <!-- Rails CSRF and Content Security Policy tags -->
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+
+    <!-- Yield additional head content from views -->
+    <%= yield :head %>
+
+    <!-- Bootstrap CSS and JS CDN links -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+
+    <!-- PWA manifest (commented out, enable if using) -->
+    <%#= tag.link rel: "manifest", href: pwa_manifest_path(format: :json) %>
+
+    <!-- Favicon and Apple touch icons -->
+    <link rel="icon" href="/icon.png" type="image/png">
+    <link rel="icon" href="/icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/icon.png">
+
+    <!-- Optional asset pipeline includes (commented out) -->
+    <!-- <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %> -->
+    <!-- <%= javascript_importmap_tags %> -->
+  </head>
+
+  <body>
+    <!-- Main container with top margin -->
+    <div class="container" style="margin-top:20px;">
+      <!-- Render the header partial (e.g., navbar) -->
+      <%= render 'layouts/header' %>
+
+      <!-- Display flash messages -->
+      <% flash.each do |key, message| %>
+        <% bootstrap_class = key == "notice" ? "alert-success" : "alert-danger" %>
+        <div class="alert <%= bootstrap_class %> alert-dismissible fade show" role="alert">
+          <%= message %>
+          <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+      <% end %>
+
+      <!-- Yield the main content of the view -->
+      <%= yield %>
+    </div>
+  </body>
+</html>

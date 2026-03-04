@@ -1,0 +1,11 @@
+<!-- Greet the logged-in user using their first name from the session -->
+<p>Hello <%= session[:fname] %></p>
+
+<!-- Heading for the standard user landing page -->
+<h3>Standard User Landing Page</h3>
+
+<!-- Informational message for the user -->
+<p>This is where general messages to the account holder would go</p>
+
+<!-- Link for the user to edit their own account details -->
+<%= link_to "Edit your account details", edit_user_path(session[:user_id]) %>

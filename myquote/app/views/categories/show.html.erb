@@ -1,0 +1,14 @@
+<!-- Render the partial for displaying the category details -->
+<%= render @category %>
+
+<!-- Navigation and action links -->
+<div>
+  <!-- Link to edit the current category -->
+  <%= link_to "Edit this category", edit_category_path(@category) %> |
+
+  <!-- Link to go back to the categories index page -->
+  <%= link_to "Back to categories", categories_path %>
+
+  <!-- Button to delete the current category -->
+  <%= button_to "Destroy this category", @category, method: :delete %>
+</div>

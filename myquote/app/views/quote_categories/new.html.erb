@@ -1,0 +1,15 @@
+<% content_for :title, "New quote category" %>
+<!-- Set the page title for the browser -->
+
+<h1>New quote category</h1>
+<!-- Page heading -->
+
+<!-- Render the form partial to create a new quote_category -->
+<%= render "form", quote_category: @quote_category %>
+
+<br>
+
+<div>
+  <!-- Link to go back to the list of all quote_categories -->
+  <%= link_to "Back to quote categories", quote_categories_path %>
+</div>

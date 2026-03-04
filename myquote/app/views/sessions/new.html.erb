@@ -1,0 +1,22 @@
+<!-- Sign In Page -->
+<h2>Sign in</h2>
+
+<!-- Login Form -->
+<%= form_tag login_path, method: :post do %>
+
+  <!-- Email Field -->
+  <div class="form-group mb-3">
+    <%= email_field_tag :email, nil, required: true, placeholder: 'Email Address', class: 'form-control' %>
+  </div>
+
+  <!-- Password Field -->
+  <div class="form-group mb-3">
+    <%= password_field_tag :password, nil, required: true, placeholder: 'Password', class: 'form-control' %>
+  </div>
+
+  <!-- Submit Button -->
+  <div>
+    <%= submit_tag 'Login', class: 'btn btn-primary' %>
+  </div>
+
+<% end %>

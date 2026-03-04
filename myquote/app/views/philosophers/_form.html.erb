@@ -1,0 +1,49 @@
+<%= form_with(model: philosopher) do |form| %>
+  <!-- Display validation errors if there are any -->
+  <% if philosopher.errors.any? %>
+    <div style="color: red">
+      <h2><%= pluralize(philosopher.errors.count, "error") %> prohibited this philosopher from being saved:</h2>
+
+      <ul>
+        <% philosopher.errors.each do |error| %>
+          <li><%= error.full_message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <!-- First name field -->
+  <div>
+    <%= form.label :p_fname, style: "display: block" %>
+    <%= form.text_field :p_fname %>
+  </div>
+
+  <!-- Last name field -->
+  <div>
+    <%= form.label :p_lname, style: "display: block" %>
+    <%= form.text_field :p_lname %>
+  </div>
+
+  <!-- Birth year field -->
+  <div>
+    <%= form.label :birth_year, style: "display: block" %>
+    <%= form.date_field :birth_year %>
+  </div>
+
+  <!-- Death year field -->
+  <div>
+    <%= form.label :death_year, style: "display: block" %>
+    <%= form.date_field :death_year %>
+  </div>
+
+  <!-- Short biography field -->
+  <div>
+    <%= form.label :shortbiography, style: "display: block" %>
+    <%= form.textarea :shortbiography %>
+  </div>
+
+  <!-- Submit button -->
+  <div>
+    <%= form.submit %>
+  </div>
+<% end %>

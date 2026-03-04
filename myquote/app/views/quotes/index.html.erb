@@ -1,0 +1,32 @@
+<h1>Welcome to Quotes</h1>
+<!-- Main page heading -->
+
+<p>Quotes are seeds for new ways of thinking.</p>
+<!-- Introductory subtitle or description -->
+
+<% if logged_in? && !current_user.is_admin? %>
+  <!-- Show "New Quote" button only for logged-in non-admin users -->
+  <%= link_to "New Quote", new_quote_path, class: "btn btn-primary mb-3" %>
+<% end %>
+
+<hr /> 
+<!-- Divider line before displaying the quotes list -->
+
+<% @quotes.each do |quote| %> 
+  <!-- Loop through each quote and display it in a Bootstrap card -->
+  <div class="card bg-body-tertiary mb-2"> 
+    <div class="card-body"> 
+      <!-- Display the quote text -->
+      <h4 class="card-title"><%= quote.quote_text %></h4>
+
+      <!-- Display the first category associated with the quote (if any) -->
+      <p class="card-text">Category: <%= quote.categories.first&.category_name %></p>
+
+      <!-- Display the name of the user who added the quote and a link to view the full quote -->
+      <p class="card-text">
+        Added by: <%= quote.user.fname %><br/>
+        [<a href="<%= quote_path(quote) %>">Read full quote</a>]
+      </p> 
+    </div> 
+  </div>
+<% end %>

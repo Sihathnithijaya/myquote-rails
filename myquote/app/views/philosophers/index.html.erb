@@ -1,0 +1,19 @@
+<% content_for :title, "Philosophers" %>
+<!-- Set the page title for the browser -->
+
+<h1>Philosophers</h1>
+<!-- Page heading -->
+
+<div id="philosophers">
+  <!-- Loop through all philosophers and render each partial -->
+  <% @philosophers.each do |philosopher| %>
+    <%= render philosopher %>
+    <!-- Link to show details for this philosopher -->
+    <p>
+      <%= link_to "Show this philosopher", philosopher %>
+    </p>
+  <% end %>
+</div>
+
+<!-- Link to create a new philosopher -->
+<%= link_to "New philosopher", new_philosopher_path %>

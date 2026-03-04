@@ -1,0 +1,22 @@
+<!-- Set the page title for this view -->
+<% content_for :title, "Categories" %>
+
+<!-- Main heading for the page -->
+<h1>Categories</h1>
+
+<!-- Container for all categories -->
+<div id="categories">
+  <!-- Loop through each category in @categories -->
+  <% @categories.each do |category| %>
+    <!-- Render the partial for a single category -->
+    <%= render category %>
+
+    <!-- Link to view details of the category -->
+    <p>
+      <%= link_to "Show this category", category %>
+    </p>
+  <% end %>
+</div>
+
+<!-- Link to create a new category -->
+<%= link_to "New category", new_category_path %>

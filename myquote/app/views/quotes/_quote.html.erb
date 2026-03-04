@@ -1,0 +1,68 @@
+<div id="<%= dom_id quote %>">
+  <!-- Display main quote text -->
+  <p>
+    <strong>Quote:</strong>
+    <%= quote.quote_text %>
+  </p>
+
+  <!-- Display comment if available, otherwise show "Not Added" -->
+  <p>
+  <strong>Comment:</strong>
+  <%= quote.commet.present? ? quote.commet : "Not Added" %>
+  </p>
+
+
+  <!-- Show all categories linked to this quote -->
+  <p>
+    <strong>Category:</strong>
+    <%= quote.categories.map(&:category_name).join(", ") %>
+  </p>
+
+  <!-- Display the user who added the quote -->
+  <p>
+    <strong>User:</strong>
+    <%= quote.user.fname %>
+  </p>
+
+  <!-- Show philosopher’s first name or "Unknown" if missing -->
+  <p>
+  <strong>Philosopher:</strong>
+  <% if quote.philosopher.p_fname.blank? && quote.philosopher.p_lname.blank? %>
+    Unknown
+  <% else %>
+    <%= quote.philosopher.p_fname %> <%= quote.philosopher.p_lname %>
+  <% end %>
+  </p>
+
+  <!-- Philosopher’s birth year (or "Unknown" if not available) -->
+  <p>
+    <strong>Philosopher Birth Year:</strong>
+    <%= quote.philosopher.birth_year || "Unknown" %>
+  </p>
+
+  <!-- Philosopher’s death year (or "Unknown" if not available) -->
+  <p>
+    <strong>Philosopher Death Year:</strong>
+    <%= quote.philosopher.death_year || "Unknown" %>
+  </p>
+
+  <!-- Short biography of the philosopher -->
+  <p>
+  <strong>Philosopher Biography:</strong>
+  <%= quote.philosopher.shortbiography.present? ? quote.philosopher.shortbiography : "Not Added" %>
+</p>
+
+  <!-- Publication year of the quote -->
+  <p>
+    <strong>Publication year:</strong>
+    <%= quote.publication_year || "Not Added" %>
+  </p>
+
+  <!-- Show 'is_public' only to quote owner or admin -->
+  <% if current_user && (current_user == quote.user || is_administrator?) %>
+    <p>
+      <strong>Is public:</strong>
+      <%= quote.is_public %>
+    </p>
+  <% end %>
+</div>

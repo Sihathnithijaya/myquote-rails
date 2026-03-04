@@ -1,0 +1,28 @@
+<!-- Main heading for the homepage -->
+<h1>Welcome to MyQuote</h1>
+
+<!-- Subheading / tagline -->
+<p>One quote can change the way you think</p>
+
+<!-- Section heading for recently added quotes -->
+<h3>Recently Added Quotes</h3> 
+<hr /> 
+
+<!-- Loop through the @quotes collection -->
+<% @quotes.each do |quote| %> 
+  <!-- Card container for each quote -->
+  <div class="card bg-body-tertiary" style="margin-bottom:10px"> 
+    <div class="card-body"> 
+      <!-- Display the quote text as the card title -->
+      <h4 class="card-title"><%= quote.quote_text %></h4>
+      
+      <!-- Display the first category of the quote (if it exists) -->
+      <p1 class="card-text"> Category: <%= quote.categories.first&.category_name %></p1>
+      
+      <!-- Display the user who added the quote and link to the full quote -->
+      <p class="card-text"> Added by: <%= quote.user.fname %><br/>
+        [<a href="/quotes/<%= quote.id %>">Read full quote</a>]
+      </p> 
+    </div> 
+  </div> 
+<% end %>

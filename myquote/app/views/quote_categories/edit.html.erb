@@ -1,0 +1,18 @@
+<% content_for :title, "Editing quote category" %>
+<!-- Set the page title for the browser -->
+
+<h1>Editing quote category</h1>
+<!-- Page heading -->
+
+<!-- Render the form partial for editing the quote_category -->
+<%= render "form", quote_category: @quote_category %>
+
+<br>
+
+<div>
+  <!-- Link to show this quote_category's details -->
+  <%= link_to "Show this quote category", @quote_category %> |
+
+  <!-- Link to go back to the list of all quote_categories -->
+  <%= link_to "Back to quote categories", quote_categories_path %>
+</div>

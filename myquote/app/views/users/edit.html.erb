@@ -1,0 +1,23 @@
+<div style="padding-top: 10px;">
+  <!-- Conditional heading based on whether the current user is an admin -->
+  <% if logged_in? && is_administrator? %>
+    <h3>Update User Details</h3>
+  <% else %>
+    <h3>Update Your Details</h3>
+  <% end %>
+</div>
+
+<!-- Render the user form partial -->
+<%= render "form", user: @user %>
+
+<!-- Links visible only to administrators -->
+<% if logged_in? && is_administrator? %>
+  <div style="padding-top: 10px;">
+    <div>
+      <!-- Link to show the current user's details -->
+      <%= link_to "Show this user", @user %> |
+      <!-- Link to go back to the users list -->
+      <%= link_to "Back to users", users_path %>
+    </div>
+  </div>
+<% end %>

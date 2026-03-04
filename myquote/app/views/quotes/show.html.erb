@@ -1,0 +1,46 @@
+<%= render @quote %>
+<!-- Renders the _quote.html.erb partial to display all details of the quote -->
+
+<!-- Navigation links -->
+<%= link_to "Back to Quotes", quotes_path %> |
+<%= link_to "Back to Home", root_path %>
+
+<p></p>
+
+<!-- Only show edit/delete options if the logged-in user is either the quote's owner or an admin -->
+<% if logged_in? && (current_user == @quote.user || current_user.is_admin?) %>
+
+  <!-- Edit Quote Button -->
+  <%= link_to "Edit this quote", edit_quote_path(@quote), class: "btn btn-warning" %>
+
+  <!-- Delete (Destroy) Quote Button — opens a Bootstrap modal confirmation -->
+  <button type="button" class="btn btn-danger" data-bs-toggle="modal" data-bs-target="#deleteQuoteModal">
+    Destroy this quote
+  </button>
+</div>
+
+<!-- Bootstrap Modal for confirming quote deletion -->
+<div class="modal fade" id="deleteQuoteModal" tabindex="-1" aria-labelledby="deleteQuoteModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered" role="document">
+    <div class="modal-content">
+      
+      <div class="modal-header">
+        <h5 class="modal-title" id="deleteQuoteModalLabel">Confirm Delete</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+
+      <div class="modal-body">
+        Are you sure you want to delete this quote? This action cannot be undone.
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+        <!-- Delete confirmation button that sends DELETE request -->
+        <%= button_to "Yes, Delete", @quote, method: :delete, class: "btn btn-danger" %>
+      </div>
+
+    </div>
+  </div> 
+</div>
+
+<% end %>

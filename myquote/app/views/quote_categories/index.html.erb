@@ -1,0 +1,19 @@
+<% content_for :title, "Quote categories" %>
+<!-- Set the page title for the browser -->
+
+<h1>Quote categories</h1>
+<!-- Page heading -->
+
+<div id="quote_categories">
+  <% @quote_categories.each do |quote_category| %>
+    <!-- Render each quote_category partial -->
+    <%= render quote_category %>
+    <p>
+      <!-- Link to show the details of this quote_category -->
+      <%= link_to "Show this quote category", quote_category %>
+    </p>
+  <% end %>
+</div>
+
+<!-- Link to create a new quote_category -->
+<%= link_to "New quote category", new_quote_category_path %>

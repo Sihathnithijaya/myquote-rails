@@ -1,0 +1,23 @@
+<!-- Section heading for the user's quotes -->
+<h3>Your quotes</h3>
+<hr />
+
+<!-- Loop through the @quotes collection for the current user -->
+<% @quotes.each do |quote| %>
+  <!-- Card container for each quote -->
+  <div class="card bg-body-tertiary" style="margin-bottom:10px">
+    <div class="card-body">
+      <!-- Display the quote text as the card title -->
+      <h4 class="card-title"><%= quote.quote_text %></h4>
+
+      <!-- Display the first category of the quote (if it exists) -->
+      <p1 class="card-text">Category: <%= quote.categories.first&.category_name %></p1>
+
+      <!-- Display whether the quote is public and a link to view the full quote -->
+      <p class="card-text">
+        Is Public: <%= quote.is_public %><br/>
+        [<a href="/quotes/<%= quote.id %>">Read full quote</a>]
+      </p>
+    </div>
+  </div>
+<% end %>

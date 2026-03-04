@@ -1,0 +1,11 @@
+<h4 style="padding-top:10px;">Sign up for an account - it's free!</h4>
+<!-- Promotional heading encouraging users to sign up -->
+
+<% content_for :title, "New user" %>
+<!-- Sets the page title to "New user" for the layout -->
+
+<h1>New user</h1>
+<!-- Main heading for the page -->
+
+<%= render "form", user: @user %>
+<!-- Render the user form partial, passing @user to it -->s

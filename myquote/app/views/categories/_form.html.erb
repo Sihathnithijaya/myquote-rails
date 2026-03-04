@@ -1,0 +1,30 @@
+<!-- Form for creating or editing a category -->
+<%= form_with(model: category) do |form| %>
+
+  <!-- Display validation errors if any exist -->
+  <% if category.errors.any? %>
+    <div style="color: red">
+      <!-- Show the number of errors and a heading -->
+      <h2><%= pluralize(category.errors.count, "error") %> prohibited this category from being saved:</h2>
+
+      <ul>
+        <!-- Loop through each error and display it as a list item -->
+        <% category.errors.each do |error| %>
+          <li><%= error.full_message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <!-- Input field for category name -->
+  <div>
+    <%= form.label :category_name, style: "display: block" %> <!-- Label for the input -->
+    <%= form.text_field :category_name %> <!-- Text input bound to category_name attribute -->
+  </div>
+
+  <!-- Submit button for the form -->
+  <div>
+    <%= form.submit %>
+  </div>
+
+<% end %>

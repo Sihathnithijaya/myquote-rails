@@ -1,0 +1,13 @@
+<!-- Render the philosopher partial to display philosopher details -->
+<%= render @philosopher %>
+
+<div>
+  <!-- Link to edit this philosopher -->
+  <%= link_to "Edit this philosopher", edit_philosopher_path(@philosopher) %> |
+
+  <!-- Link to go back to the list of all philosophers -->
+  <%= link_to "Back to philosophers", philosophers_path %>
+
+  <!-- Button to delete this philosopher -->
+  <%= button_to "Destroy this philosopher", @philosopher, method: :delete %>
+</div>

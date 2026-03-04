@@ -1,0 +1,14 @@
+<%= render @user %>
+<!-- Render the user partial for @user (displays user details) -->
+
+<div>
+  <!-- Link to edit the current user's details -->
+  <%= link_to "Edit this user", edit_user_path(@user) %> |
+  <!-- Link to go back to the users list -->
+  <%= link_to "Back to users", users_path %>
+
+  <div style="padding-top: 20px;">
+    <!-- Button to delete the current user's account using a DELETE request -->
+    <%= button_to "Delete Account", @user, method: :delete, class: 'btn btn-danger' %>
+  </div>
+</div>

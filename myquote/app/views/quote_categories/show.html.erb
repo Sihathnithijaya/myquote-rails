@@ -1,0 +1,13 @@
+<%= render @quote_category %>
+<!-- Render the partial to display the details of this quote_category -->
+
+<div>
+  <!-- Link to edit this quote_category -->
+  <%= link_to "Edit this quote category", edit_quote_category_path(@quote_category) %> |
+
+  <!-- Link to go back to the list of all quote_categories -->
+  <%= link_to "Back to quote categories", quote_categories_path %>
+
+  <!-- Button to delete this quote_category -->
+  <%= button_to "Destroy this quote category", @quote_category, method: :delete %>
+</div>

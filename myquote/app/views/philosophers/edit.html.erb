@@ -1,0 +1,18 @@
+<% content_for :title, "Editing philosopher" %>
+<!-- Set the page title for the browser -->
+
+<h1>Editing philosopher</h1>
+<!-- Page heading -->
+
+<!-- Render the form partial for editing the philosopher -->
+<%= render "form", philosopher: @philosopher %>
+
+<br>
+
+<div>
+  <!-- Link to show this philosopher's details -->
+  <%= link_to "Show this philosopher", @philosopher %> |
+  
+  <!-- Link to go back to the list of all philosophers -->
+  <%= link_to "Back to philosophers", philosophers_path %>
+</div>

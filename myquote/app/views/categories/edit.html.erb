@@ -1,0 +1,19 @@
+<!-- Set the page title for this view -->
+<% content_for :title, "Editing category" %>
+
+<!-- Main heading for the page -->
+<h1>Editing category</h1>
+
+<!-- Render the shared form partial for editing the category -->
+<%= render "form", category: @category %>
+
+<br>
+
+<!-- Navigation links -->
+<div>
+  <!-- Link to view the current category -->
+  <%= link_to "Show this category", @category %> |
+  
+  <!-- Link to go back to the categories index page -->
+  <%= link_to "Back to categories", categories_path %>
+</div>

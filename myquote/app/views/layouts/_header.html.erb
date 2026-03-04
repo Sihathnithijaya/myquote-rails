@@ -1,0 +1,122 @@
+<!-- Main navigation bar using Bootstrap classes -->
+<nav class="navbar bg-dark border-bottom border-body navbar-expand-lg bg-body-tertiary" data-bs-theme="dark">
+  <div class="container-fluid">
+    <!-- Uncomment this line to add a brand/logo -->
+    <!-- <a class="navbar-brand" href="#">MQ Home</a> -->
+
+    <!-- Toggle button for collapsing navbar on smaller screens -->
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <!-- Collapsible part of the navbar -->
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+      
+        <!-- Home link -->
+        <li class="nav-item">
+          <%= link_to "Home", root_path, class:"nav-link" %>
+        </li>
+
+        <!-- Search page link -->
+        <li class="nav-item">
+          <li><a class="nav-link" href="/search">Search</a></li>
+        </li>
+
+        <!-- About page link -->
+        <li class="nav-item">
+          <%= link_to "About", about_path, class:"nav-link" %>
+        </li>
+
+        <!-- Quotes page link -->
+        <li class="nav-item">
+          <%= link_to "Quotes", quotes_path, class:"nav-link" %>
+        </li>
+
+        <!-- Links for users who are not logged in -->
+        <% if !logged_in? %>
+          <li class="nav-item">
+            <li><%= link_to 'Sign Up', new_user_path, class:"nav-link" %></li>
+          </li>
+        <% end %>
+
+        <% if !logged_in? %>
+          <li class="nav-item">
+            <li><%= link_to 'Sign In', login_path, class:"nav-link" %></li>
+          </li>
+        <% end %>
+
+        <!-- Sign Out button for logged-in users (opens modal) -->
+        <% if logged_in? %>
+          <li class="nav-item">
+            <button type="button" class="btn btn-link nav-link" data-bs-toggle="modal" data-bs-target="#signOutModal">
+              Sign Out
+            </button>
+          </li>
+        <% end %>
+
+        <!-- Dropdown menu for standard users -->
+        <% if logged_in? && !is_administrator? %>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+              User
+            </a>
+            <ul class="dropdown-menu">
+              <%= link_to "My Account", userhome_path, class:"dropdown-item" %>
+              <%= link_to "My Quotes", your_quotes_path, class:"dropdown-item" %>
+              <li><hr class="dropdown-divider"></li>
+              <%= link_to "Add New Quote", new_quote_path, class:"dropdown-item" %>
+            </ul>
+          </li>
+        <% end %>
+       
+        <!-- Dropdown menu for admin users -->
+        <% if logged_in? && is_administrator? %>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Admin</a>
+            <ul class="dropdown-menu">
+              <%= link_to "Admin Home", admin_path, class:"dropdown-item" %>
+              <li><%= link_to 'Manage Users', users_path, class:"dropdown-item" %></li>
+            </ul>
+          </li>
+        <% end %>
+
+      </ul>
+
+      <!-- Optional search form commented out -->
+      <!--
+      <form class="d-flex" role="search">
+        <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search">
+        <button class="btn btn-outline-success" type="submit">Search</button>
+      </form>
+      -->
+
+    </div>
+  </div>
+</nav>
+
+<!-- Sign Out confirmation modal -->
+<div class="modal fade" id="signOutModal" tabindex="-1" aria-labelledby="signOutModalLabel" aria-hidden="true">
+  <div class="modal-dialog" role="document">
+    <div class="modal-content">
+
+      <!-- Modal header -->
+      <div class="modal-header">
+        <h5 class="modal-title" id="signOutModalLabel">Confirm Sign Out</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+
+      <!-- Modal body -->
+      <div class="modal-body">
+        <p>Are you sure you want to sign out?</p>
+      </div>
+
+      <!-- Modal footer with Cancel and Sign Out buttons -->
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+        <%= button_to "Yes, Sign Out", logout_path, method: :delete, class: "btn btn-danger" %>
+      </div>
+
+    </div>
+  </div>
+</div>
